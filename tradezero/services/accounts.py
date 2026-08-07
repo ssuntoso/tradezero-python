@@ -26,7 +26,7 @@ class AccountsService:
 
 		if not items:
 			return []
-        
+
 		return [
 			Account.from_api(item)
 			for item in items

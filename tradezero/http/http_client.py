@@ -23,6 +23,38 @@ class HTTPClient:
 	def get(self, path: str, *, params: dict[str, Any] | None = None) -> Any:
 		return self.request("GET", path, params=params)
 
+	def post(
+		self,
+		path: str,
+		*,
+		params: dict[str, Any] | None = None,
+		json_body: dict[str, Any] | None = None,
+		form_body: dict[str, Any] | None = None,
+	) -> Any:
+		return self.request(
+			"POST",
+			path,
+			params=params,
+			json_body=json_body,
+			form_body=form_body,
+		)
+
+	def delete(
+		self,
+		path: str,
+		*,
+		params: dict[str, Any] | None = None,
+		json_body: dict[str, Any] | None = None,
+		form_body: dict[str, Any] | None = None,
+	) -> Any:
+		return self.request(
+			"DELETE",
+			path,
+			params=params,
+			json_body=json_body,
+			form_body=form_body,
+		)
+
 	def request(
 		self,
 		method: str,
@@ -30,6 +62,7 @@ class HTTPClient:
 		*,
 		params: dict[str, Any] | None = None,
 		json_body: dict[str, Any] | None = None,
+		form_body: dict[str, Any] | None = None,
 	) -> Any:
 		url = self._build_url(path, params)
 		headers = {
@@ -40,9 +73,15 @@ class HTTPClient:
 		}
 
 		data: bytes | None = None
+		if json_body is not None and form_body is not None:
+			raise ValueError("Use either json_body or form_body, not both.")
+
 		if json_body is not None:
 			headers["Content-Type"] = "application/json"
 			data = json.dumps(json_body).encode("utf-8")
+		elif form_body is not None:
+			headers["Content-Type"] = "application/x-www-form-urlencoded"
+			data = urlencode(form_body, doseq=True).encode("utf-8")
 
 		request = Request(url=url, data=data, method=method.upper(), headers=headers)
 

@@ -1,12 +1,17 @@
 # TradeZero Python SDK
 
-This repository contains a small Python client for the TradeZero API focused on account-related operations.
+This repository contains a Python client for the TradeZero Trading API.
 
 ## What it provides
 
 - A `TradeZeroClient` entry point for interacting with the API.
-- An accounts service for listing accounts, fetching account details, and retrieving PnL information.
-- Lightweight data models for account and PnL responses.
+- Category-based services exposed via `TradeZeroClient`:
+	- `client.accounts`: list accounts, account details, account pnl
+	- `client.cash`: cash transaction history (paginated)
+	- `client.positions`: open and closed positions
+	- `client.orders`: create/read/cancel orders, routes, easy-to-borrow, historical paging
+	- `client.locates`: quote/accept/cancel/sell locates, inventory, history
+- Lightweight models split by category under `tradezero/models/`.
 
 ## Installation
 
