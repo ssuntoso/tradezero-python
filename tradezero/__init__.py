@@ -15,6 +15,13 @@ from tradezero.exceptions import (
 	TradeZeroError,
 	ValidationError,
 )
+from tradezero.ext.short_locate import (
+	ShortLocateError,
+	ShortLocateResult,
+	ShortLocateWorkflow,
+	short_sell_locate,
+	short_sell_locate_and_short,
+)
 
 
 __all__ = [
@@ -33,4 +40,9 @@ __all__ = [
 	"RateLimitError",
 	"ServerError",
 	"ServiceUnavailableError",
+	"ShortLocateWorkflow",
+	"ShortLocateResult",
+	"ShortLocateError",
+	"short_sell_locate",
+	"short_sell_locate_and_short",
 ]

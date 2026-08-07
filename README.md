@@ -12,6 +12,8 @@ This repository contains a Python client for the TradeZero Trading API.
 	- `client.orders`: create/read/cancel orders, routes, easy-to-borrow, historical paging
 	- `client.locates`: quote/accept/cancel/sell locates, inventory, history
 - Lightweight models split by category under `tradezero/models/`.
+- Extension helpers under `tradezero.ext/`:
+	- `ShortLocateWorkflow` / `short_sell_locate`: automates the async ETB check → quote → poll → accept → inventory workflow for short selling.
 
 ## Installation
 
