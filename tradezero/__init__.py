@@ -1,5 +1,7 @@
+from tradezero._version import __version__
 from tradezero.client import TradeZeroClient
 from tradezero.config import TradeZeroConfig
+from tradezero.enums import OpenClose, OrderSide, OrderType, SecurityType, TimeInForce
 from tradezero.exceptions import (
 	APIError,
 	AuthenticationError,
@@ -25,6 +27,7 @@ from tradezero.ext.short_locate import (
 
 
 __all__ = [
+	"__version__",
 	"TradeZeroClient",
 	"TradeZeroConfig",
 	"TradeZeroError",
@@ -40,6 +43,11 @@ __all__ = [
 	"RateLimitError",
 	"ServerError",
 	"ServiceUnavailableError",
+	"OpenClose",
+	"OrderSide",
+	"OrderType",
+	"SecurityType",
+	"TimeInForce",
 	"ShortLocateWorkflow",
 	"ShortLocateResult",
 	"ShortLocateError",

@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tradezero-python"
+version = "0.1.0"
+description = "Python client for the TradeZero Trading API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Sean Michael Suntoso", email = "sean@suntoso.com" },
+]
+keywords = ["tradezero", "trading", "api", "sdk", "client"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.0.0",
+    "twine>=5.0.0",
+]
+test = [
+    "pytest>=8.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ssuntoso/tradezero-python"
+Documentation = "https://github.com/ssuntoso/tradezero-python#readme"
+Repository = "https://github.com/ssuntoso/tradezero-python"
+Issues = "https://github.com/ssuntoso/tradezero-python/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tradezero*"]
+exclude = ["test*", "examples*"]
+
+[tool.setuptools.package-data]
+tradezero = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+python_files = ["test_*.py"]

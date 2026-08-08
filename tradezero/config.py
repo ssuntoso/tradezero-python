@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import os
 
+from ._version import __version__
 from .exceptions import ConfigurationError
 
 
@@ -17,7 +18,7 @@ class TradeZeroConfig:
 	api_secret_key: str
 	base_url: str = DEFAULT_BASE_URL
 	timeout: float = 30.0
-	user_agent: str = "tradezero-python/0.1.0"
+	user_agent: str = f"tradezero-python/{__version__}"
 
 	def __post_init__(self) -> None:
 		if not self.api_key_id.strip():
